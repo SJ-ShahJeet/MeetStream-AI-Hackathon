@@ -24,16 +24,38 @@ Real-time AI sales assistant overlay for Google Meet.
 - **Draggable**: Click and drag the header to reposition
 - **Minimizable**: Click the `-` button to minimize
 - **Shadow DOM**: Isolated styling that won't conflict with Google Meet
-- **Placeholder Sections**: Ready for AI integration
-  - Real-time Insights
-  - Suggested Responses
-  - Next Steps
+- **Bot Creation**: One-click bot creation for Google Meet transcription
+- **Live Transcription**: Real-time transcript display from Meetstream API
+- **Webhook Inspector**: Debug and view incoming webhook payloads
+- **AI Integration Ready**: Sections for insights, suggestions, and next steps
 
 ## 🎮 Controls
 
 - **Drag**: Click and hold the header to move the overlay
 - **Minimize**: Click the `−` button
 - **Close**: Click the `×` button
+
+## 🤖 How to Start a Recording Bot
+
+1. **Join a Google Meet** call (e.g., `https://meet.google.com/abc-defg-hij`)
+2. **Click the extension icon** (puzzle piece in Chrome toolbar)
+3. **Click "Start Recording Bot"** button
+4. The bot will automatically:
+   - Fetch the current Google Meet URL
+   - Create a Meetstream bot for that meeting
+   - Join the call with transcription enabled
+   - Start sending live transcripts to your overlay
+
+**Requirements:**
+- Backend must be running at `http://localhost:8000`
+- `MEETSTREAM_API_KEY` must be configured in your `.env` file
+- You must be on an active Google Meet page when clicking the button
+
+**Bot Features:**
+- Real-time transcription via AssemblyAI Streaming
+- Automatic webhook integration
+- Live transcript display in the overlay
+- Word-level timing and speaker identification
 
 ## 🔧 Troubleshooting
 

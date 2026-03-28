@@ -5,10 +5,12 @@
   "description": "Real-time AI sales assistant for Google Meet",
   "permissions": [
     "activeTab",
-    "storage"
+    "storage",
+    "tabs"
   ],
   "host_permissions": [
-    "https://meet.google.com/*"
+    "https://meet.google.com/*",
+    "http://localhost:8000/*"
   ],
   "content_scripts": [
     {

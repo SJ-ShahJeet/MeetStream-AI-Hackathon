@@ -13,7 +13,8 @@ dist/
 
 # Environment variables
 .env
-.env.local
+.env.*
+!.env.example
 *.env
 
 # IDE
@@ -46,3 +47,13 @@ secrets/
 *.pem
 *.key
 credentials.json
+
+# Temporary documentation files (exploration notes)
+README_EXPLORATION.txt
+ARCHITECTURE_VISUAL.txt
+FINAL_WEBHOOK_URL.txt
+WEBHOOK_URL_FOR_MEETSTREAM.txt
+MEETSTREAM_BOT_CONFIG.json
+START_BOT_COMMAND.sh
+test_*.py
+demo_*.py
