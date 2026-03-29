@@ -6,7 +6,7 @@ Manages WebSocket connections from Chrome extensions
 import logging
 import uuid
 import json
-from typing import Dict, Set, Any, Optional
+from typing import Dict, Set, Any, Optional, List
 from fastapi import WebSocket
 from datetime import datetime
 
@@ -165,6 +165,10 @@ class WebSocketManager:
     def get_active_connections_count(self) -> int:
         """Get number of active connections"""
         return len(self.active_connections)
+
+    def get_active_connections(self) -> List[WebSocket]:
+        """Get list of all active WebSocket connections"""
+        return list(self.active_connections)
 
     def get_connection_stats(self) -> Dict[str, Any]:
         """Get statistics about connections"""

@@ -776,6 +776,28 @@ async def meetstream_live_transcription_webhook(payload: Dict[str, Any]):
             "raw_payload": payload  # Include full raw payload for webhook inspector
         })
 
+        # Trigger real-time AI analysis when we have meaningful content
+        # Only analyze complete turns with actual content (not partial words)
+        if end_of_turn and transcript.strip() and len(transcript.split()) >= 3:
+            logger.info(f"[AI ANALYSIS] Triggering conversation agent for: {speaker_name}: {transcript[:50]}...")
+
+            # Get all active WebSocket connections
+            active_connections = ws_manager.get_active_connections()
+
+            # Trigger conversation agent for each connection (they share research context)
+            for ws_connection in active_connections:
+                try:
+                    asyncio.create_task(
+                        agent_orchestrator._run_conversation_agent(
+                            websocket=ws_connection,
+                            meeting_id=bot_id,  # Use bot_id as meeting_id
+                            transcript=transcript,
+                            speaker=speaker_name
+                        )
+                    )
+                except Exception as agent_error:
+                    logger.error(f"[AI ANALYSIS] Error starting conversation agent: {agent_error}")
+
         # Return 200 OK quickly (as recommended by Meetstream)
         return {"status": "received", "bot_id": bot_id, "stored": storage_result.get("success")}
 
